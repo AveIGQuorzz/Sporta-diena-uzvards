@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="lv">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Skrējēja vidējā ātruma kalkulators</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 420px;
+      margin: 40px auto;
+      padding: 20px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      background-color: #fafafa;
+    }
+    h1 {
+      font-size: 1.3rem;
+      margin-top: 0;
+    }
+    .field {
+      margin-bottom: 14px;
+    }
+    label {
+      display: block;
+      margin-bottom: 5px;
+      font-weight: bold;
+    }
+    input {
+      width: 100%;
+      padding: 8px;
+      font-size: 1rem;
+      box-sizing: border-box;
+      border: 1px solid #bbb;
+      border-radius: 4px;
+    }
+    button {
+      width: 100%;
+      padding: 10px;
+      font-size: 1rem;
+      background-color: #1a56db;
+      color: #fff;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #1e429f;
+    }
+    #result {
+      margin-top: 18px;
+      padding: 12px;
+      border-radius: 4px;
+      background-color: #eef2ff;
+      font-size: 1.05rem;
+      min-height: 24px;
+    }
+    .error {
+      color: #b91c1c;
+      background-color: #fef2f2 !important;
+    }
+  </style>
+</head>
+<body>
+  <h1>Vidējā ātruma aprēķins</h1>
+
+  <form id="speed-form">
+    <div class="field">
+      <label for="distance">Distance (metros):</label>
+      <input type="number" id="distance" step="any" min="0" placeholder="Piem., 100" required>
+    </div>
+
+    <div class="field">
+      <label for="time">Laiks (sekundēs):</label>
+      <input type="number" id="time" step="any" min="0.001" placeholder="Piem., 12.45" required>
+    </div>
+
+    <button type="submit">Aprēķināt</button>
+  </form>
+
+  <div id="result" aria-live="polite"></div>
+
+  <script>
+    const form = document.getElementById("speed-form");
+    const distanceInput = document.getElementById("distance");
+    const timeInput = document.getElementById("time");
+    const resultBox = document.getElementById("result");
+
+    form.addEventListener("submit", function (event) {
+      event.preventDefault();
+
+      const distance = parseFloat(distanceInput.value);
+      const time = parseFloat(timeInput.value);
+
+      resultBox.classList.remove("error");
+
+      if (Number.isNaN(distance) || Number.isNaN(time) || distance < 0 || time <= 0) {
+        resultBox.textContent = "Lūdzu, ievadiet derīgu distanci (0 vai vairāk) un laiku (lielāku par 0).";
+        resultBox.classList.add("error");
+        return;
+      }
+
+      const speedMs = distance / time;
+      const speedKmh = speedMs * 3.6;
+
+      resultBox.innerHTML =
+        `Vidējais ātrums: <strong>${speedMs.toFixed(2)} m/s</strong><br>` +
+        `<em>(${speedKmh.toFixed(2)} km/h)</em>`;
+    });
+  </script>
+</body>
+</html>
